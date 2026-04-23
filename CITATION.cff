@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "ReCAP: Learning to Retrieve User History and Generate User Profiles for Personalized Persuasiveness Prediction"
+message: "If you use this software, please cite the paper below."
+type: software
+authors:
+  - family-names: Park
+    given-names: Sejun
+    affiliation: "Graduate School of Data Science, Seoul National University"
+  - family-names: Park
+    given-names: Yoonah
+    affiliation: "Graduate School of Data Science, Seoul National University"
+  - family-names: Lim
+    given-names: Jongwon
+    affiliation: "Graduate School of Data Science, Seoul National University"
+  - family-names: Jo
+    given-names: Yohan
+    affiliation: "Graduate School of Data Science, Seoul National University"
+    email: yohan.jo@snu.ac.kr
+repository-code: "https://github.com/holi-lab/ReCAP"
+url: "https://github.com/holi-lab/ReCAP"
+identifiers:
+  - type: other
+    value: "arXiv:2601.05654"
+    description: "arXiv preprint"
+preferred-citation:
+  type: conference-paper
+  title: "Learning to Retrieve User History and Generate User Profiles for Personalized Persuasiveness Prediction"
+  authors:
+    - family-names: Park
+      given-names: Sejun
+    - family-names: Park
+      given-names: Yoonah
+    - family-names: Lim
+      given-names: Jongwon
+    - family-names: Jo
+      given-names: Yohan
+  conference:
+    name: "Findings of the Association for Computational Linguistics: ACL 2026"
+  year: 2026
+  url: "https://arxiv.org/abs/2601.05654"
+  identifiers:
+    - type: other
+      value: "arXiv:2601.05654"
+      description: "arXiv preprint"

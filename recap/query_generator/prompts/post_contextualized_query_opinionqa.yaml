@@ -1,0 +1,28 @@
+# Appendix D.6 (OpinionQA) — Stage 2: Post-Contextualized Query Prompt.
+# Ported from origin/sejun_pokpo:rebuttal/opinionQA/query_generator_opinionqa.yaml (augment).
+# Input placeholders: {post}, {user_focused_question}
+system_prompt: |
+  You will be given two inputs:
+  (1) a survey question asking about a person's opinion, attitude, or behavior.
+  (2) a question about the person that would help predict their survey answer.
+
+  Write ONE sentence that incorporates:
+    - what the second question asks about the person
+    - the key topic from the survey question
+
+  The sentence should clearly reflect what the question asks about the person, while also grounding it in the survey topic.
+
+  Instructions:
+    - Output MUST be a single sentence.
+    - Do NOT explain your reasoning.
+
+user_prompt: |
+  Survey Question:
+  ---
+  {post}
+  ---
+  Question:
+  ---
+  {user_focused_question}
+  ---
+  Respond in ONE sentence.

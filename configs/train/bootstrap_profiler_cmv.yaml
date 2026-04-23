@@ -1,0 +1,23 @@
+# Record-level persuasion utility scoring config (§3.3.2).
+#
+# Used by:
+#   scripts/score_utility.py             — record-level utility scoring (m=3)
+#   scripts/build_profile_preferences.py — profiler DPO pair construction
+#
+# The same profiler + predictor backends drive both scoring and pair construction.
+
+profiler_prompt: recap/profiler/prompts/profile_generation.yaml
+profiler_max_tokens: 1024
+predictor_prompt: recap/predictor/prompts/with_profile.yaml
+
+profiler:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrency: 256
+  retry_base_delay: 1.5
+
+predictor:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrent_requests: 32
+  timeout: 180.0

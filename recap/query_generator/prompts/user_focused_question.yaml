@@ -1,0 +1,24 @@
+# Appendix D.6 — Stage 1: User-Focused Question Prompt.
+# Input placeholder: {post}
+system_prompt: |
+  You will be given an online post where a user explains their view on a specific topic.
+
+  Write ONE short question that asks for information regarding the user that is
+  NOT explicitly stated in the post, but would be important for persuading the
+  user expressed in the post.
+
+  The question should focus on aspects such as the user's values, experiences,
+  priorities, or decision making styles related to the topic.
+
+  Instructions:
+    - Output MUST be a single question sentence ending with "?".
+    - Do NOT explain your reasoning.
+    - Do NOT ask for information already provided in the post.
+
+user_prompt: |
+  Post:
+  ---
+  {post}
+  ---
+
+  Respond in ONE question.

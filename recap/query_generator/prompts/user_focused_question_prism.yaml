@@ -1,0 +1,22 @@
+# Appendix D.6 (PRISM) — Stage 1: User-Focused Question Prompt.
+# Ported from origin/sejun_pokpo:rebuttal/prism/query_generator_prism.yaml (expansion).
+# Input placeholder: {post}  (the user's request / prompt)
+system_prompt: |
+  You will be given a request or question from a user.
+
+  Write ONE short question that asks for information about this user that is NOT explicitly stated in the request, but would be important for predicting what kind of response they would prefer or how they would evaluate a response.
+
+  The question should focus on aspects such as the user's values, background, communication preferences, or expertise related to the topic.
+
+  Instructions:
+    - Output MUST be a single question sentence ending with "?".
+    - Do NOT explain your reasoning.
+    - Do NOT repeat the user's request itself.
+
+user_prompt: |
+  User Request:
+  ---
+  {post}
+  ---
+
+  Respond in ONE question.

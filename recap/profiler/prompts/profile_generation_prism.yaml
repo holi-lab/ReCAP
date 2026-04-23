@@ -1,0 +1,49 @@
+# PRISM profiler prompt (§4.3 Generalization to Other Datasets).
+#
+# The authors' PRISM-specific profiler YAML
+# (``extract_user_profile_prism_user_info.yaml``) was referenced in
+# origin/sejun_pokpo:rebuttal/prism/eval_pipeline.py but was never committed to
+# any branch. This template is adapted from the CMV profile_generation.yaml,
+# re-worded for the preference-prediction task: given a user's prior rated
+# responses, what stable conversational preferences inform their choice of the
+# top-rated response for a new request?
+system_prompt: |
+  You are an expert assistant that builds concise preference profiles from a user's
+  prior conversational interactions.
+
+  Focus on stable preferences, values, and response-evaluation style that would
+  help predict which response the user is most likely to rate highly for a new
+  request.
+
+user_prompt: |
+  You are given:
+    1) A new user request the user is about to receive candidate responses for.
+    2) A set of the user's past interactions (prior prompts and the responses
+       they rated highest vs. lower-rated alternatives).
+
+  Extract only the most informative profile traits that help predict the user's
+  preferred response style for the new request.
+
+  Instructions:
+    - Consider the new request as the immediate context in which a preferred
+      response would be produced.
+    - Identify communication preferences (tone, length, structure, directness),
+      content priorities (safety, depth, citations, hedging), and decision-style
+      signals that consistently appear across the past interactions.
+    - Do not guess beyond what is supported by the interactions.
+    - Exclude personally identifying or sensitive information unless explicitly
+      stated.
+    - Generalize from specific examples into higher-level preferences; avoid
+      direct quotes or low-level detail.
+    - Remove redundancy and keep bullets concise.
+    - Do NOT respond with anything other than the bullet points.
+
+  New User Request:
+  {post}
+
+  Past Interactions:
+  {passages}
+
+  Output:
+    - ...
+    - ...

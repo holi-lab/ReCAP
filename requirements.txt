@@ -1,0 +1,18 @@
+torch>=2.2,<2.6
+transformers>=4.45,<4.50
+accelerate>=1.0,<2.0
+peft>=0.13,<0.16
+trl>=0.12,<0.16
+datasets>=3.0,<4.0
+sentence-transformers>=3.1,<4.0
+rank-bm25>=0.2.2,<0.3
+scikit-learn>=1.4,<2.0
+numpy>=1.26,<2.2
+pandas>=2.2,<3.0
+tqdm>=4.66
+pyyaml>=6.0
+aiohttp>=3.9
+huggingface-hub>=0.24
+
+# Optional (install with `pip install -e ".[vllm]"` if you need the local backend)
+# vllm>=0.6.3,<0.7

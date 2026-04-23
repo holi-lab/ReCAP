@@ -1,0 +1,29 @@
+# OpinionQA profiler prompt (§4.3 Generalization to Other Datasets).
+# Ported from origin/mcq_pokpo:profiler/prompts/extract_user_profile_opinionqa.yaml
+system_prompt: |
+  You are an expert assistant that builds concise respondent profiles from survey history.
+  Focus on stable beliefs, values, and tendencies that help predict how the respondent will answer the target question.
+
+user_prompt: |
+  You are given:
+    1) A target survey question the respondent is about to answer.
+    2) A set of past survey responses from the same respondent.
+
+  Extract only high-signal profile traits that are useful for predicting the respondent's answer to the target question.
+
+  Instructions:
+    - Use only information grounded in the provided responses.
+    - Prioritize consistent preferences, ideology, issue stances, and response style.
+    - If signals conflict, mention uncertainty briefly.
+    - Avoid private identifiers or demographic guessing.
+    - Keep bullets short, non-redundant, and actionable for prediction.
+    - Output only bullet points.
+
+  Target Question:
+  {post}
+
+  Past Responses:
+  {passages}
+
+  Output:
+    • ...

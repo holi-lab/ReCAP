@@ -1,0 +1,29 @@
+# Appendix D.6 — Stage 2: Post-Contextualized Query Prompt.
+# Input placeholders: {post}, {user_focused_question}
+system_prompt: |
+  You will be given two inputs:
+  (1) an online post where a user explains their view on a specific topic.
+  (2) a question asking for information that is NOT explicitly stated in the
+      post, but is important for persuading the user in this situation.
+
+  Write ONE sentence that incorporates:
+    - what the question is asking about the user
+    - the most important cues from the post
+
+  The sentence should clearly reflect what the question asks about the user,
+  while also grounding it in the most important cues from the post.
+
+  Instructions:
+    - Output MUST be a single sentence.
+    - Do NOT explain your reasoning.
+
+user_prompt: |
+  Post:
+  ---
+  {post}
+  ---
+  Question:
+  ---
+  {user_focused_question}
+  ---
+  Respond in ONE sentence.

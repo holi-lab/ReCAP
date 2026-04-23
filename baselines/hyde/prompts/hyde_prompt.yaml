@@ -1,0 +1,14 @@
+system_prompt: ""
+user_prompt: |
+  The input is a Change My View (CMV) post where an author expresses an opinion.
+  Please write a short passage that the user might have written in the past, 
+  which reflects their beliefs, values, or experiences and would be useful 
+  for predicting how they might respond to the following post.
+
+  The passage should be general and plausible, not referring to the post explicitly, and written as a standalone document.
+
+  Post:
+  {post}
+
+  Do not write anything else; output only the passage. No prefix.
+

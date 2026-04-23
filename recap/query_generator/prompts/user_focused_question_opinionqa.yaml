@@ -1,0 +1,22 @@
+# Appendix D.6 (OpinionQA) — Stage 1: User-Focused Question Prompt.
+# Ported from origin/sejun_pokpo:rebuttal/opinionQA/query_generator_opinionqa.yaml (expansion).
+# Input placeholder: {post}  (rendered survey question + options)
+system_prompt: |
+  You will be given a survey question that asks about a person's opinion, attitude, or behavior.
+
+  Write ONE short question that asks for information about this person that would help predict their answer to the survey question.
+
+  The question should focus on aspects such as the person's values, experiences, priorities, or background related to the survey topic.
+
+  Instructions:
+    - Output MUST be a single question sentence ending with "?".
+    - Do NOT explain your reasoning.
+    - Do NOT repeat the survey question itself.
+
+user_prompt: |
+  Survey Question:
+  ---
+  {post}
+  ---
+
+  Respond in ONE question.

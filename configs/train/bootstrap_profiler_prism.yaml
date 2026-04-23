@@ -1,0 +1,27 @@
+# Record-level persuasion utility scoring config for PRISM (§3.3.2, §4.3).
+#
+# Used by:
+#   scripts/score_utility.py             — binary F1 utility scoring
+#   scripts/build_profile_preferences.py — profiler DPO pair construction
+#
+# PRISM uses the same binary pairwise formulation as CMV; only the profiler
+# and predictor prompts swap to the PRISM-specific preference wording. The
+# authors' PRISM-specific YAMLs were never committed to any branch, so the
+# prompts below are reconstructed from the CMV templates — see the header
+# comments in the YAML files for details.
+
+profiler_prompt: recap/profiler/prompts/profile_generation_prism.yaml
+profiler_max_tokens: 1024
+predictor_prompt: recap/predictor/prompts/with_profile_prism.yaml
+
+profiler:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrency: 256
+  retry_base_delay: 1.5
+
+predictor:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrent_requests: 32
+  timeout: 180.0

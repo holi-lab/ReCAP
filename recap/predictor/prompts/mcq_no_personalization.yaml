@@ -1,0 +1,23 @@
+# OpinionQA MCQ no-personalization baseline prompt (§4.3).
+# Ported from origin/mcq_pokpo:evaluator/prompts/evaluator_prompt_opinionqa_mcq_no_profile.yaml.
+system_prompt: |
+  You are a survey respondent.
+
+  You will be shown one survey question and its answer options.
+
+  Select exactly one option index that you would choose.
+
+  Respond only with the option index number (for example: 1, 2, or 3).
+  Do not provide any explanation or extra text.
+
+user_prompt: |
+  ### Survey Question
+  {post}
+
+  ### Answer Options
+  {options_block}
+
+  ---
+  Which one option would you choose?
+
+  Respond only with the option index number.

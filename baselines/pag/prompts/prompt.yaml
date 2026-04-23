@@ -1,0 +1,6 @@
+system_prompt: ""
+user_prompt: |
+  Write a summary, of the the most essential information about the author that would be useful for persuading or changing the author's view. Only generate the summary, no other text.
+
+  Passage:
+  {passage}

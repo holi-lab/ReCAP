@@ -1,0 +1,31 @@
+# Table 3 grid — retriever × profiler combinations across predictors.
+# Consumed by scripts/eval_grid.py.
+#
+# Replace model_name_or_path / prompt / model fields with the locations of
+# your trained checkpoints before running.
+
+base_config: configs/inference/pipeline_llama8b.yaml
+
+predictors:
+  - name: llama-3.1-8b-instruct
+    model: meta-llama/llama-3.1-8b-instruct
+  - name: llama-3.3-70b-instruct
+    model: meta-llama/llama-3.3-70b-instruct
+  - name: gpt-4o-mini
+    model: openai/gpt-4o-mini
+
+retrievers:
+  - name: bge-base
+    model_name_or_path: BAAI/bge-m3
+  - name: ours
+    model_name_or_path: outputs/bge-m3-tuned          # swap for your fine-tuned retriever
+
+profilers:
+  - name: demographic
+    prompt: baselines/demographic/prompts/demographic_prompt.yaml
+  - name: base
+    prompt: recap/profiler/prompts/profile_generation.yaml
+    model: meta-llama/llama-3.1-8b-instruct           # untrained profiler
+  - name: ours
+    prompt: recap/profiler/prompts/profile_generation.yaml
+    model: outputs/profiler-dpo-llama8b               # swap for your DPO-trained profiler

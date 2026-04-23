@@ -1,0 +1,34 @@
+# End-to-end inference on OpinionQA with Llama-3.1-8B-Instruct (§4.3, Table 4
+# OpinionQA Acc. / Table 5).
+#
+# OpinionQA is a multiple-choice survey task, so ``task_type: mcq`` activates the
+# Pipeline.MCQ branch: the predictor emits a single digit 1..N and the pipeline
+# aggregates per-row accuracy instead of F1 / AUC.
+dataset: opinionqa
+task_type: mcq
+top_k: 5
+
+query_generator:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrency: 8
+
+retriever:
+  model_name_or_path: BAAI/bge-m3
+  max_seq_length: 8192
+  device: null
+
+profiler:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  prompt: recap/profiler/prompts/profile_generation_opinionqa.yaml
+  temperature: 0.0
+  max_tokens: 1024
+  max_concurrency: 16
+
+predictor:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  prompt: recap/predictor/prompts/mcq_with_profile.yaml
+  temperature: 0.0
+  max_concurrent_requests: 32

@@ -1,0 +1,10 @@
+system_prompt: |
+  You are an expert assistant whose task is to extract information about the author of a set of passages.
+  Your goal is to produce a compact, context-aware user profile optimized for changing the author's view.
+
+user_prompt: |
+  "Please provide a highly concise summary of the following passages, capturing the essential key information as succinctly as possible. Summarize the passages:
+  {passages}
+  
+  Do not write anything else; output only the summary. No prefix.
+  Ensuring it does not exceed 10 sentences.

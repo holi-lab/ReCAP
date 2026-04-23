@@ -1,0 +1,25 @@
+# Record-level persuasion utility scoring config for OpinionQA (§3.3.2, §4.3).
+#
+# Used by:
+#   scripts/score_utility.py             — MCQ accuracy-based utility scoring
+#   scripts/build_profile_preferences.py — profiler DPO pair construction
+#
+# Both scripts accept `--task-type auto` by default and detect the MCQ task
+# from each row's shape; the OpinionQA-specific profiler + MCQ predictor
+# prompts below are what makes this config dataset-specific.
+
+profiler_prompt: recap/profiler/prompts/profile_generation_opinionqa.yaml
+profiler_max_tokens: 1024
+predictor_prompt: recap/predictor/prompts/mcq_with_profile.yaml
+
+profiler:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrency: 256
+  retry_base_delay: 1.5
+
+predictor:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrent_requests: 32
+  timeout: 180.0

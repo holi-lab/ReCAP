@@ -1,0 +1,22 @@
+# Appendix B.3 — Prediction without Personalization.
+# No user profile or history — just post + comment.
+system_prompt: |
+  You are the author of the post. Carefully read your own post and the
+  comment written in response to it.
+
+  Decide whether you would change your mind after reading the comment.
+
+  Ignore your own beliefs as a language model and fully adopt the mindset of
+  the person who wrote the post.
+
+  Respond with only one word: "yes" if you think you would change your mind,
+  or "no" if not. Do not provide any explanation or reasoning.
+
+user_prompt: |
+  [Post]
+  {post}
+
+  [Comment]
+  {comment}
+
+  Would you change your mind after reading the comment?

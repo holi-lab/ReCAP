@@ -1,0 +1,19 @@
+# Config for scripts/generate_qg_candidates.py.
+#
+# The Query Generator is queried twice per post:
+#   Stage 1 (T=0.0)  — one user-focused question   (prompt: user_focused_question.yaml)
+#   Stage 2 (T=0.8)  — 16 post-contextualized candidate queries
+#                       (prompt: post_contextualized_query.yaml)
+#
+# Uses the BASE QG model (e.g. Llama-3.1-8B-Instruct) — NOT a DPO-trained checkpoint.
+# For a *fine-tuned* model, point `query_generator.model_name` at its weights
+# (local path) or its OpenRouter alias.
+
+query_generator:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrency: 16
+
+# NDCG@5 scoring uses a frozen BGE-M3 so we're measuring query quality
+# (what retrieves persuasion-relevant records) not retriever quality.
+# Passed to the CLI as --retriever-model / --retriever-max-seq / --retriever-device.

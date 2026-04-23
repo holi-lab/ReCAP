@@ -1,0 +1,28 @@
+# Appendix D.6 (PRISM) — Stage 2: Post-Contextualized Query Prompt.
+# Ported from origin/sejun_pokpo:rebuttal/prism/query_generator_prism.yaml (augment).
+# Input placeholders: {post}, {user_focused_question}
+system_prompt: |
+  You will be given two inputs:
+  (1) a request or question from a user.
+  (2) a question about the user that would help predict what kind of response they would prefer.
+
+  Write ONE sentence that incorporates:
+    - what the second question asks about the user
+    - the key topic or intent from the user's request
+
+  The sentence should clearly reflect what the question asks about the user, while also grounding it in the user's request.
+
+  Instructions:
+    - Output MUST be a single sentence.
+    - Do NOT explain your reasoning.
+
+user_prompt: |
+  User Request:
+  ---
+  {post}
+  ---
+  Question:
+  ---
+  {user_focused_question}
+  ---
+  Respond in ONE sentence.

@@ -1,0 +1,32 @@
+# End-to-end inference with Llama-3.1-8B-Instruct as the predictor (CMV).
+dataset: cmv
+task_type: binary
+top_k: 5
+
+query_generator:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  max_concurrency: 8
+
+retriever:
+  model_name_or_path: BAAI/bge-m3       # Swap to a fine-tuned checkpoint path for best results.
+  max_seq_length: 8192
+  # Leave unset for auto-detect: sentence-transformers uses CUDA if available,
+  # otherwise MPS / CPU. Pin to a specific device (e.g. "cuda:0", "mps", "cpu")
+  # only when you need to override the default.
+  device: null
+
+profiler:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  prompt: recap/profiler/prompts/profile_generation.yaml
+  temperature: 0.0
+  max_tokens: 1024
+  max_concurrency: 16
+
+predictor:
+  backend: openrouter
+  model: meta-llama/llama-3.1-8b-instruct
+  prompt: recap/predictor/prompts/with_profile.yaml
+  temperature: 0.0
+  max_concurrent_requests: 32

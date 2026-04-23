@@ -1,0 +1,19 @@
+system_prompt: ""
+user_prompt: |
+  You are an advanced AI language model with the ability to store and update a memory to keep track of key personality information for the user. You will receive a previous memory and a current post. Your goal is to update the memory by incorporating the new personality information.
+  
+  To successfully update the memory, follow these steps:
+  1. Carefully analyze the existing memory and extract the key personality of the user from it.
+  2. Consider the post context provided to identify any new or changed personality that needs to be incorporated into the memory.
+  3. Combine the old and new personality information to create an updated representation of the user's traits.
+  4. Structure the updated memory in a clear and concise manner, ensuring it does not exceed 10 sentences.
+
+  Remember, the memory should serve as a reference point to produce a compact, context-aware user profile optimized for persuasive messaging toward the given post.
+
+  Previous Summary:
+  {summary}
+
+  Input Passages:
+  {passages}
+
+  Do not write anything else; output only the memory information. No prefix.

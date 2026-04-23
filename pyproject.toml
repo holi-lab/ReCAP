@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recap"
+version = "0.1.0"
+description = "ReCAP — Learning to Retrieve User History and Generate User Profiles for Personalized Persuasiveness Prediction (ACL 2026 Findings)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Sejun Park" },
+    { name = "Yoonah Park" },
+    { name = "Jongwon Lim" },
+    { name = "Yohan Jo" },
+]
+keywords = [
+    "persuasiveness-prediction",
+    "user-profiling",
+    "retrieval-augmented-generation",
+    "dpo",
+    "llm",
+    "nlp",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.2,<2.6",
+    "transformers>=4.45,<4.50",
+    "accelerate>=1.0,<2.0",
+    "peft>=0.13,<0.16",
+    "trl>=0.12,<0.16",
+    "datasets>=3.0,<4.0",
+    "sentence-transformers>=3.1,<4.0",
+    "rank-bm25>=0.2.2,<0.3",
+    "scikit-learn>=1.4,<2.0",
+    "numpy>=1.26,<2.2",
+    "pandas>=2.2,<3.0",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+    "aiohttp>=3.9",
+    "huggingface-hub>=0.24",
+]
+
+[project.optional-dependencies]
+vllm = [
+    "vllm>=0.6.3,<0.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/holi-lab/ReCAP"
+Paper = "https://arxiv.org/abs/2601.05654"
+Dataset = "https://huggingface.co/datasets/holi-lab/ReCAP_datatset"
+
+[project.scripts]
+recap-train-profiler = "recap.scripts_entry:train_profiler"
+recap-train-qg = "recap.scripts_entry:train_query_generator"
+recap-train-retriever = "recap.scripts_entry:train_retriever"
+recap-score-utility = "recap.scripts_entry:score_utility"
+recap-generate-qg-candidates = "recap.scripts_entry:generate_qg_candidates"
+recap-build-profile-preferences = "recap.scripts_entry:build_profile_preferences"
+recap-build-query-preferences = "recap.scripts_entry:build_query_preferences"
+recap-pipeline = "recap.scripts_entry:run_pipeline"
+recap-eval-end-to-end = "recap.scripts_entry:evaluate_end_to_end"
+recap-eval-retrieval = "recap.scripts_entry:evaluate_retrieval"
+recap-eval-grid = "recap.scripts_entry:evaluate_grid"
+recap-prepare-cmv = "recap.scripts_entry:prepare_cmv"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["recap*"]
+exclude = ["scripts*", "configs*", "docs*", "baselines*"]
+
+[tool.setuptools.package-data]
+"recap.profiler" = ["prompts/*.yaml"]
+"recap.predictor" = ["prompts/*.yaml"]
+"recap.query_generator" = ["prompts/*.yaml"]
